@@ -4,53 +4,53 @@
    Clean, structured, performance-first.
    ========================================================================== */
 
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&display=swap");
 
 /* ==========================================================================
    1. DESIGN TOKENS
    ========================================================================== */
 
 :root {
-  /* ─── Backgrounds (Cyber Sapphire) ─── */
-  --bg-primary: #060913;
-  --bg-secondary: #0b1120;
-  --bg-elevated: #111a30;
-  --bg-surface: #172442;
-  --bg-hover: #1e3057;
-  --bg-active: #273e70;
+  /* ─── Backgrounds (Dark Neutral + ACM Cyan) ─── */
+  --bg-primary: #0f0f0f;
+  --bg-secondary: #18191c;
+  --bg-elevated: #202226;
+  --bg-surface: #25282e;
+  --bg-hover: #2d3138;
+  --bg-active: #363b44;
 
   /* ─── Borders ─── */
-  --border-subtle: rgba(56, 189, 248, 0.07);
-  --border-default: rgba(56, 189, 248, 0.14);
-  --border-strong: rgba(56, 189, 248, 0.24);
-  --border-accent: rgba(6, 182, 212, 0.45);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-default: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --border-accent: rgba(56, 189, 248, 0.45);
 
   /* ─── Text ─── */
-  --text-primary: #fafafa;
-  --text-secondary: #a1a1aa;
-  --text-muted: #71717a;
-  --text-dim: #52525b;
+  --text-primary: #ffffff;
+  --text-secondary: #d4d7de;
+  --text-muted: #a1a7b3;
+  --text-dim: #7c828f;
 
   /* ─── Accents ─── */
-  --accent-gold: #00d4ff;
-  --accent-gold-light: #67e8f9;
-  --accent-gold-dim: rgba(0, 212, 255, 0.15);
-  --accent-blue: #3b82f6;
-  --accent-blue-light: #60a5fa;
-  --accent-blue-dim: rgba(59, 130, 246, 0.12);
-  --accent-cyan: #22d3ee;
-  --accent-cyan-dim: rgba(34, 211, 238, 0.12);
+  --accent-gold: #38bdf8;
+  --accent-gold-light: #7dd3fc;
+  --accent-gold-dim: rgba(56, 189, 248, 0.14);
+  --accent-blue: #38bdf8;
+  --accent-blue-light: #7dd3fc;
+  --accent-blue-dim: rgba(56, 189, 248, 0.14);
+  --accent-cyan: #38bdf8;
+  --accent-cyan-dim: rgba(56, 189, 248, 0.14);
   --accent-emerald: #10b981;
-  --accent-purple: #a855f7;
+  --accent-purple: #38bdf8;
   --accent-rose: #f43f5e;
 
   /* ─── Accent gradient (for prestige elements) ─── */
-  --gold-gradient: linear-gradient(135deg, #cffafe 0%, #00d4ff 50%, #0284c7 100%);
+  --gold-gradient: linear-gradient(135deg, #bae6fd 0%, #38bdf8 55%, #0ea5e9 100%);
 
   /* ─── Typography ─── */
-  --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: "JetBrains Mono", "SF Mono", monospace;
+  --font-display: "Geist", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: "Geist", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "Geist Mono", "SF Mono", monospace;
 
   /* ─── Spacing scale ─── */
   --space-1: 0.25rem;   /* 4px */
@@ -80,14 +80,16 @@
   --shadow-glow-gold: 0 0 24px rgba(0, 212, 255, 0.25);
   --shadow-glow-blue: 0 0 24px rgba(59, 130, 246, 0.15);
 
-  /* ─── Motion ─── */
-  --ease-out: cubic-bezier(0.25, 1, 0.5, 1);
-  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  /* ─── Motion (Emil Kowalski) ─── */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-spring: cubic-bezier(0.23, 1, 0.32, 1);
   --duration-fast: 0.15s;
-  --duration-normal: 0.25s;
-  --duration-slow: 0.4s;
+  --duration-normal: 0.22s;
+  --duration-slow: 0.35s;
   --transition-fast: 0.15s var(--ease-out);
-  --transition-normal: 0.25s var(--ease-out);
+  --transition-normal: 0.22s var(--ease-out);
 
   /* ─── Layout ─── */
   --container-max: 1200px;
@@ -752,7 +754,7 @@ strong { color: var(--text-primary); font-weight: 600; }
   border-radius: var(--radius-md);
   border: none;
   cursor: pointer;
-  transition: all var(--transition-fast);
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), transform 110ms var(--ease-out);
   text-decoration: none;
   letter-spacing: -0.01em;
 }
@@ -761,7 +763,10 @@ strong { color: var(--text-primary); font-weight: 600; }
   background: var(--accent-gold-light);
   color: var(--bg-primary);
   transform: translateY(-1px);
-  box-shadow: var(--shadow-glow-gold);
+}
+
+.btn-primary:active {
+  transform: translateY(1px) scale(0.97);
 }
 
 .btn-primary i { font-size: 0.75rem; transition: transform var(--transition-fast); }
@@ -781,15 +786,19 @@ strong { color: var(--text-primary); font-weight: 600; }
   border-radius: var(--radius-md);
   border: 1px solid var(--border-strong);
   cursor: pointer;
-  transition: all var(--transition-fast);
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), transform 110ms var(--ease-out);
   text-decoration: none;
 }
 
 .btn-secondary:hover {
   background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.25);
   color: var(--text-primary);
   transform: translateY(-1px);
+}
+
+.btn-secondary:active {
+  transform: translateY(1px) scale(0.97);
 }
 
 .btn-secondary i { font-size: 0.75rem; transition: transform var(--transition-fast); }
@@ -2524,15 +2533,13 @@ strong { color: var(--text-primary); font-weight: 600; }
    ========================================================================== */
 
 .reveal-item {
-  opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out);
-  will-change: opacity, transform;
+  opacity: 1;
+  transform: none;
 }
 
 .reveal-item.in-view {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2575,6 +2582,12 @@ strong { color: var(--text-primary); font-weight: 600; }
   position: relative;
   max-width: 90vw;
   max-height: 90vh;
+  transform: scale(0.95);
+  transition: transform 220ms var(--ease-out);
+}
+
+.lightbox-modal.active .lightbox-dialog {
+  transform: scale(1);
 }
 
 .lightbox-content {

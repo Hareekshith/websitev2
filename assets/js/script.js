@@ -22,33 +22,12 @@
       if (!ticking) {
         window.requestAnimationFrame(() => {
           const currentScrollY = window.scrollY;
-
-          // Ignore rubber banding on mobile
-          if (currentScrollY < 0) {
-            ticking = false;
-            return;
-          }
-
-          // Don't hide navbar when mobile menu is open
-          if (menu && menu.classList.contains('active')) {
-            navbar.classList.remove('navbar-hidden');
-            ticking = false;
-            return;
-          }
-
           if (currentScrollY <= scrollThreshold) {
-            navbar.classList.remove('navbar-hidden', 'navbar-scrolled');
+            navbar.classList.remove('navbar-scrolled');
           } else {
             navbar.classList.add('navbar-scrolled');
-            if (currentScrollY > lastScrollY && currentScrollY > 100) {
-              // Scrolling down
-              navbar.classList.add('navbar-hidden');
-            } else if (currentScrollY < lastScrollY) {
-              // Scrolling up
-              navbar.classList.remove('navbar-hidden');
-            }
           }
-
+          navbar.classList.remove('navbar-hidden');
           lastScrollY = currentScrollY;
           ticking = false;
         });

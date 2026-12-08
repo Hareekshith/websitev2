@@ -1,0 +1,25 @@
+{
+ "palettes": [
+  "soot-pale-lime"
+ ],
+ "types": [
+  "geist"
+ ],
+ "dealt": [
+  "geist",
+  "urbanist",
+  "onest"
+ ],
+ "moments": [
+  {
+   "id": "liquid-hover",
+   "at": "2026-12-08T10:23:23.771Z",
+   "seed": "5db74dd0"
+  },
+  {
+   "id": "counter-rolls",
+   "at": "2026-12-08T10:23:23.771Z",
+   "seed": "5db74dd0"
+  }
+ ]
+}
